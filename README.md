@@ -19,6 +19,7 @@ export MODEL="your-model-id"
 echo "Explain a Unix pipe in one sentence." | agent.sh
 ```
 
+Each model request includes the current local time and time zone, OS and architecture, Bash version, and working directory. Home paths use `~`.
 Commands require approval by default and run with your permissions.
 Use an isolated workspace and keep secrets out of the input and command output.
 
@@ -69,12 +70,12 @@ agent.sh "Give each feature request a consistent short label, one per line. Keep
 | `MODEL` | Required unless using `--manual` | Model ID for Chat Completions. |
 | `OPENAI_API_KEY` | Unset | Bearer token for endpoints that require authentication. |
 | `OPENAI_BASE_URL` | `https://api.openai.com/v1` | API base URL. The script appends `/chat/completions`. |
-| `MAX_STEPS` | `10` | Maximum turns per agent, from 1 to 999. |
+| `MAX_STEPS` | `100` | Maximum turns per agent, from 1 to 999. |
 | `VERIFY` | Unset | Bash command run on `DONE`. A nonzero exit sends feedback to the agent. |
 | `NO_COLOR` | Unset | Any nonempty value disables terminal colors. |
 
 The script uses `TMPDIR` (default `/tmp`) for request files. Setting `TERM` to `dumb` disables colors.
-Commands inherit only `PATH`, `HOME`, and `LANG` (default `C`).
+Commands inherit `PATH`, `HOME`, `LANG` (default `C`), and `TZ` if set. Use `TZ=Asia/Shanghai agent.sh "What time is it?"` to override the system time zone.
 
 ## License
 MIT
