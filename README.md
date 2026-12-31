@@ -2,6 +2,8 @@
 
 **An LLM agent that fits between `git` and `jq`.** Under 100 lines of Bash.
 
+https://asciinema.org/a/1277578
+
 ## Quick start on macOS and Linux
 
 Install `agent.sh` in `/usr/local/bin` with one command.
